@@ -1,0 +1,9 @@
+{
+  "db_type": "sqlite",
+  "db_path": "./db/hr_prototype.db",
+  "server_port": 8000,
+  "log_path": "./logs/",
+  "auth_mode": "jwt",
+  "jwt_secret": "your-secret-key-here",
+  "jwt_expiry_hours": 24
+}

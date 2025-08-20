@@ -1,0 +1,30 @@
+# =========================================================
+# File: requirements.txt
+# Purpose: Backend dependencies for HR Prototype (FastAPI stack)
+# Target: Windows (local dev) → future Linux/WSL
+# Config: All packages installed into .venv
+# Standards: See dev_standards.md
+# =========================================================
+
+# ==============================
+# Core Web Framework
+# ==============================
+fastapi==0.115.0         # API framework
+uvicorn[standard]==0.30.1  # ASGI server (production-ready runner)
+
+# ==============================
+# Authentication / Security
+# ==============================
+PyJWT==2.9.0             # JWT encoding/decoding
+python-jose[cryptography]==3.3.0  # Extra crypto support for JWTs
+
+# ==============================
+# Database Layer
+# ==============================
+sqlalchemy==2.0.32       # ORM
+alembic==1.13.2          # DB migrations
+
+# ==============================
+# Testing
+# ==============================
+pytest==8.3.2            # Unit tests
