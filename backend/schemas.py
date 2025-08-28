@@ -48,7 +48,7 @@ class PerformanceReviewOut(BaseModel):
     updated_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # ===============================================
 # Time-Off Schemas
@@ -102,7 +102,7 @@ class PayrollOut(BaseModel):
     deductions: float
     net_pay: float
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # ===============================================
 # Compliance Schemas
@@ -123,7 +123,7 @@ class ComplianceAckOut(BaseModel):
     user_id: int
     ack_date: datetime
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # ===============================================
 # Benefits Schemas
@@ -141,7 +141,7 @@ class BenefitOut(BaseModel):
     description: str
     effective_date: datetime
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class BenefitEnrollmentOut(BaseModel):
     id: int
@@ -149,33 +149,7 @@ class BenefitEnrollmentOut(BaseModel):
     user_id: int
     enroll_date: datetime
     class Config:
-        orm_mode = True
-
-# ===============================================
-# Benefits Schemas
-# ===============================================
-from datetime import datetime
-
-class BenefitIn(BaseModel):
-    name: str
-    description: str
-    effective_date: datetime
-
-class BenefitOut(BaseModel):
-    id: int
-    name: str
-    description: str
-    effective_date: datetime
-    class Config:
-        orm_mode = True
-
-class BenefitEnrollmentOut(BaseModel):
-    id: int
-    benefit_id: int
-    user_id: int
-    enroll_date: datetime
-    class Config:
-        orm_mode = True
+        from_attributes = True
 
 # ==============================
 # Finalization Block

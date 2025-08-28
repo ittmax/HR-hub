@@ -12,6 +12,10 @@ Standards: See dev_standards.md
 @tailwind components;
 /* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind utilities;
+/* 
+  If you see "Unknown at rule @tailwind" errors, make sure your build process uses Tailwind CSS (PostCSS).
+  These lines must be processed by Tailwind, not directly by the browser.
+*/
 
 @layer base {
   :root {

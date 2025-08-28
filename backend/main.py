@@ -8,6 +8,8 @@
 import json
 import os
 from fastapi import FastAPI, HTTPException, status
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from hr_logging import log_info, log_error  # Import logging utility
 
 # ==============================
@@ -106,17 +108,26 @@ from routes.benefits import router as benefits_router
 from routes.analytics import router as analytics_router
 from auth import create_access_token, authenticate_user
 
-# Include route modules
-app.include_router(employees_router)
-app.include_router(positions_router)
-app.include_router(applications_router)
-app.include_router(absences_router)
-app.include_router(performance_reviews_router, prefix="/reviews", tags=["Performance Reviews"])
-app.include_router(time_off_router)
-app.include_router(payroll_router)
-app.include_router(compliance_router)
-app.include_router(benefits_router)
-app.include_router(analytics_router)
+# Include route modules with /api prefix
+app.include_router(employees_router, prefix="/api/employees")
+app.include_router(positions_router, prefix="/api/positions")
+app.include_router(applications_router, prefix="/api/applications")
+app.include_router(absences_router, prefix="/api/absences")
+app.include_router(performance_reviews_router, prefix="/api/reviews", tags=["Performance Reviews"])
+app.include_router(time_off_router, prefix="/api/timeoff")
+app.include_router(payroll_router, prefix="/api/payroll")
+app.include_router(compliance_router, prefix="/api/compliance")
+app.include_router(benefits_router, prefix="/api/benefits")
+app.include_router(analytics_router, prefix="/api/analytics")
+
+# Mount React frontend static files (only if dist directory exists)
+import os
+frontend_dist_path = os.path.join(os.path.dirname(__file__), '..', 'frontend', 'dist')
+if os.path.exists(frontend_dist_path):
+    app.mount("/", StaticFiles(directory=frontend_dist_path, html=True), name="frontend")
+    log_info("Frontend static files mounted successfully")
+else:
+    log_info("Frontend dist directory not found - running in API-only mode (run 'npm run build' in frontend directory for production)")
 
 # Core application endpoints
 @app.get("/")
@@ -162,6 +173,12 @@ def login(user: dict):
     except Exception as e:
         log_error(f"Login error: {str(e)}")
         raise HTTPException(status_code=500, detail="Internal server error")
+
+# Catch-all route for React Router (serves index.html for any non-API route)
+@app.get("/{full_path:path}")
+async def serve_react_app(full_path: str):
+    """Serve React app for any route not handled by API endpoints."""
+    return FileResponse("../frontend/dist/index.html")
 
 # ==============================
 # Finalization Block

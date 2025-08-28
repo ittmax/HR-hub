@@ -28,8 +28,6 @@ import EmployeeCompliance from './pages/Compliance/EmployeeCompliance';
 import AdminCompliance from './pages/Compliance/AdminCompliance';
 import EmployeeBenefits from './pages/Benefits/EmployeeBenefits';
 import AdminBenefits from './pages/Benefits/AdminBenefits';
-import EmployeeBenefits from './pages/Benefits/EmployeeBenefits';
-import AdminBenefits from './pages/Benefits/AdminBenefits';
 
 // API service
 import apiService from './services/apiService';
@@ -216,32 +214,6 @@ function App() {
                 isAuthenticated ? (
                   (user?.role === 'admin' || user?.role === 'hr') ? (
                     <AdminCompliance user={user} />
-                  ) : (
-                    <Navigate to="/dashboard" replace />
-                  )
-                ) : (
-                  <Navigate to="/login" replace />
-                )
-              }
-            />
-
-            <Route
-              path="/benefits"
-              element={
-                isAuthenticated ? (
-                  <EmployeeBenefits user={user} />
-                ) : (
-                  <Navigate to="/login" replace />
-                )
-              }
-            />
-
-            <Route
-              path="/admin/benefits"
-              element={
-                isAuthenticated ? (
-                  (user?.role === 'admin' || user?.role === 'hr') ? (
-                    <AdminBenefits user={user} />
                   ) : (
                     <Navigate to="/dashboard" replace />
                   )

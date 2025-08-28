@@ -322,39 +322,6 @@ class BenefitEnrollment(BenefitEnrollmentBase):
     """Complete benefit enrollment model."""
     pass
 
-# Benefits models
-class BenefitBase(BaseModel):
-    """Base benefit model with common fields."""
-    name: str
-    description: str
-    effective_date: datetime
-
-class BenefitCreate(BenefitBase):
-    """Model for creating a new benefit."""
-    pass
-
-class BenefitResponse(BenefitBase):
-    """Model for benefit response data."""
-    id: int
-    class Config:
-        from_attributes = True
-
-class BenefitEnrollmentBase(BaseModel):
-    """Base benefit enrollment model with common fields."""
-    benefit_id: int = Field(..., gt=0)
-    user_id: int = Field(..., gt=0)
-    enroll_date: datetime
-
-class BenefitEnrollmentCreate(BenefitEnrollmentBase):
-    """Model for creating a new benefit enrollment."""
-    pass
-
-class BenefitEnrollmentResponse(BenefitEnrollmentBase):
-    """Model for benefit enrollment response data."""
-    id: int
-    class Config:
-        from_attributes = True
-
 # ==============================
 # Finalization Block
 # ==============================
